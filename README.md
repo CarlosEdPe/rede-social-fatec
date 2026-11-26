@@ -12,6 +12,8 @@ Repositório: https://github.com/CarlosEdPe/rede-social-fatec
 - D1 armazena usuários, publicações, comunidades, mensagens, projetos e sessões.
 - R2 privado armazena fotos, capas e imagens.
 
+O [SQL consolidado do banco](database/rede-social-fatec.sql) contém toda a estrutura SQLite/D1 e o catálogo inicial, sem dados de produção. Veja [instruções de importação e geração](database/README.md).
+
 ## Acesso sem e-mail
 
 O cadastro usa nome, e-mail institucional, RA, curso e senha. O acesso é liberado diretamente, sem envio de confirmação. O endereço institucional é usado como identificador; sua titularidade não é verificada por e-mail.
