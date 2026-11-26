@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rede-social-fatec",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-25",
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS"
+  },
+  "placement": {
+    "mode": "smart"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "rede-social-fatec-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "rede-social-fatec-imagens"
+    }
+  ],
+  "vars": {
+    "APP_NAME": "Rede Social FATEC",
+    "APP_URL": "https://rede-social-fatec.carlosed-pe.workers.dev",
+    "DEV_MODE": "false",
+    "MAINTENANCE_MODE": "false"
+  },
+  "triggers": {
+    "crons": [
+      "17 4 * * *"
+    ]
+  }
+}

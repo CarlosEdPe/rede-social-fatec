@@ -1,0 +1,66 @@
+{
+    "server": "10.4.32-MariaDB",
+    "driver": "PDO MySQL, emulacao desativada",
+    "schema": "fatec_bd_didatico",
+    "communities": [
+        {
+            "id": 1,
+            "nome": "Banco de Dados",
+            "publicacoes": 3,
+            "autores": 2
+        },
+        {
+            "id": 2,
+            "nome": "Sem atividade",
+            "publicacoes": 0,
+            "autores": 0
+        }
+    ],
+    "monthly": [
+        {
+            "id": 1,
+            "nome": "Banco de Dados",
+            "mes": "2026-01",
+            "publicacoes": 2
+        },
+        {
+            "id": 1,
+            "nome": "Banco de Dados",
+            "mes": "2026-02",
+            "publicacoes": 1
+        }
+    ],
+    "having_min_2": [
+        {
+            "id": 1,
+            "nome": "Banco de Dados",
+            "mes": "2026-01",
+            "publicacoes": 2
+        }
+    ],
+    "percentage": 75,
+    "zero_division": 0,
+    "invalid_period_rejected": true,
+    "write_denied": true,
+    "explain": [
+        {
+            "id": 1,
+            "select_type": "SIMPLE",
+            "table": "postagens",
+            "type": "ref",
+            "possible_keys": "posts_community_date",
+            "key": "posts_community_date",
+            "key_len": "4",
+            "ref": "const",
+            "rows": "4",
+            "Extra": "Using where; Using index"
+        }
+    ],
+    "grants": [
+        "GRANT USAGE ON *.* TO `fatec_relatorios`@`127.0.0.1` [autenticacao omitida]",
+        "GRANT SELECT ON `fatec_bd_didatico`.* TO `fatec_relatorios`@`127.0.0.1`",
+        "GRANT EXECUTE ON PROCEDURE `fatec_bd_didatico`.`atividade_comunidades` TO `fatec_relatorios`@`127.0.0.1`",
+        "GRANT EXECUTE ON PROCEDURE `fatec_bd_didatico`.`atividade_mensal` TO `fatec_relatorios`@`127.0.0.1`",
+        "GRANT EXECUTE ON FUNCTION `fatec_bd_didatico`.`percentual_participacao` TO `fatec_relatorios`@`127.0.0.1`"
+    ]
+}

@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+dist/
+.dev.vars
+.env
+*.sqlite*
+*.log
+migration-private/
+*.recovery-codes.json
+academic/mysql/.runtime/
+tmp/

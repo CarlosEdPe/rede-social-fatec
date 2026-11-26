@@ -1,0 +1,270 @@
+{
+  "date": "2026-11-26",
+  "environment": "Node SQLite em memória; 5.000 publicações e 50.000 comentários sintéticos; sem rede/produção",
+  "method": "31 leituras (mediana) e 9 lotes de 1.000 inserções revertidas; somente comments_post difere; sem medir disco, D1 ou latência HTTP",
+  "sql": "SELECT id,conteudo FROM comentarios WHERE postagem_id=? ORDER BY id DESC LIMIT 10",
+  "before": {
+    "plan": [
+      {
+        "id": 4,
+        "parent": 0,
+        "notused": 216,
+        "detail": "SCAN comentarios"
+      }
+    ],
+    "median_read_ms": 3.124400000000037,
+    "median_1000_inserts_ms": 3.174199999999985
+  },
+  "after": {
+    "plan": [
+      {
+        "id": 5,
+        "parent": 0,
+        "notused": 61,
+        "detail": "SEARCH comentarios USING INDEX comments_post (postagem_id=?)"
+      }
+    ],
+    "median_read_ms": 0.009500000000002728,
+    "median_1000_inserts_ms": 4.963000000000022
+  },
+  "report_plans": {
+    "community": [
+      {
+        "id": 3,
+        "parent": 0,
+        "notused": 0,
+        "detail": "MATERIALIZE comment_totals"
+      },
+      {
+        "id": 12,
+        "parent": 3,
+        "notused": 164,
+        "detail": "SEARCH postagens USING INDEX posts_date (created_at>? AND created_at<?)"
+      },
+      {
+        "id": 24,
+        "parent": 3,
+        "notused": 53,
+        "detail": "SEARCH cm USING COVERING INDEX comments_post (postagem_id=?)"
+      },
+      {
+        "id": 28,
+        "parent": 3,
+        "notused": 0,
+        "detail": "USE TEMP B-TREE FOR GROUP BY"
+      },
+      {
+        "id": 68,
+        "parent": 0,
+        "notused": 0,
+        "detail": "MATERIALIZE reaction_totals"
+      },
+      {
+        "id": 77,
+        "parent": 68,
+        "notused": 164,
+        "detail": "SEARCH postagens USING INDEX posts_date (created_at>? AND created_at<?)"
+      },
+      {
+        "id": 89,
+        "parent": 68,
+        "notused": 55,
+        "detail": "SEARCH r USING COVERING INDEX sqlite_autoindex_reacoes_1 (postagem_id=?)"
+      },
+      {
+        "id": 95,
+        "parent": 68,
+        "notused": 0,
+        "detail": "USE TEMP B-TREE FOR GROUP BY"
+      },
+      {
+        "id": 135,
+        "parent": 0,
+        "notused": 0,
+        "detail": "MATERIALIZE members"
+      },
+      {
+        "id": 142,
+        "parent": 135,
+        "notused": 210,
+        "detail": "SCAN membros_comunidade USING COVERING INDEX sqlite_autoindex_membros_comunidade_1"
+      },
+      {
+        "id": 182,
+        "parent": 0,
+        "notused": 54,
+        "detail": "SEARCH co USING COVERING INDEX communities_status (status=?)"
+      },
+      {
+        "id": 186,
+        "parent": 0,
+        "notused": 49,
+        "detail": "SEARCH postagens USING INDEX posts_community (comunidade_id=? AND created_at>? AND created_at<?) LEFT-JOIN"
+      },
+      {
+        "id": 206,
+        "parent": 0,
+        "notused": 0,
+        "detail": "BLOOM FILTER ON cm (postagem_id=?)"
+      },
+      {
+        "id": 216,
+        "parent": 0,
+        "notused": 47,
+        "detail": "SEARCH cm USING AUTOMATIC COVERING INDEX (postagem_id=?) LEFT-JOIN"
+      },
+      {
+        "id": 228,
+        "parent": 0,
+        "notused": 0,
+        "detail": "BLOOM FILTER ON r (postagem_id=?)"
+      },
+      {
+        "id": 238,
+        "parent": 0,
+        "notused": 47,
+        "detail": "SEARCH r USING AUTOMATIC COVERING INDEX (postagem_id=?) LEFT-JOIN"
+      },
+      {
+        "id": 250,
+        "parent": 0,
+        "notused": 0,
+        "detail": "BLOOM FILTER ON m (comunidade_id=?)"
+      },
+      {
+        "id": 260,
+        "parent": 0,
+        "notused": 47,
+        "detail": "SEARCH m USING AUTOMATIC COVERING INDEX (comunidade_id=?) LEFT-JOIN"
+      },
+      {
+        "id": 267,
+        "parent": 0,
+        "notused": 0,
+        "detail": "USE TEMP B-TREE FOR GROUP BY"
+      },
+      {
+        "id": 389,
+        "parent": 0,
+        "notused": 0,
+        "detail": "USE TEMP B-TREE FOR ORDER BY"
+      }
+    ],
+    "monthly": [
+      {
+        "id": 10,
+        "parent": 0,
+        "notused": 54,
+        "detail": "SEARCH co USING COVERING INDEX communities_status (status=?)"
+      },
+      {
+        "id": 14,
+        "parent": 0,
+        "notused": 49,
+        "detail": "SEARCH p USING INDEX posts_community (comunidade_id=? AND created_at>? AND created_at<?)"
+      },
+      {
+        "id": 27,
+        "parent": 0,
+        "notused": 0,
+        "detail": "USE TEMP B-TREE FOR GROUP BY"
+      },
+      {
+        "id": 89,
+        "parent": 0,
+        "notused": 0,
+        "detail": "USE TEMP B-TREE FOR count(DISTINCT)"
+      },
+      {
+        "id": 92,
+        "parent": 0,
+        "notused": 0,
+        "detail": "USE TEMP B-TREE FOR ORDER BY"
+      }
+    ],
+    "people": [
+      {
+        "id": 10,
+        "parent": 0,
+        "notused": 216,
+        "detail": "SCAN u"
+      },
+      {
+        "id": 12,
+        "parent": 0,
+        "notused": 49,
+        "detail": "SEARCH p USING INDEX posts_author (user_id=? AND created_at>? AND created_at<?) LEFT-JOIN"
+      },
+      {
+        "id": 30,
+        "parent": 0,
+        "notused": 0,
+        "detail": "CORRELATED SCALAR SUBQUERY 1"
+      },
+      {
+        "id": 34,
+        "parent": 30,
+        "notused": 33,
+        "detail": "SEARCH co USING INTEGER PRIMARY KEY (rowid=?)"
+      },
+      {
+        "id": 95,
+        "parent": 0,
+        "notused": 0,
+        "detail": "USE TEMP B-TREE FOR ORDER BY"
+      }
+    ]
+  },
+  "results": {
+    "communities": [
+      {
+        "id": 1,
+        "nome": "Banco de Dados",
+        "membros": 0,
+        "publicacoes": 5000,
+        "comentarios": 50000,
+        "curtidas": 0,
+        "media_comentarios": 10,
+        "minimo_comentarios": 10,
+        "maximo_comentarios": 10
+      },
+      {
+        "id": 2,
+        "nome": "Sem atividade",
+        "membros": 0,
+        "publicacoes": 0,
+        "comentarios": 0,
+        "curtidas": 0,
+        "media_comentarios": 0,
+        "minimo_comentarios": 0,
+        "maximo_comentarios": 0
+      }
+    ],
+    "months": [
+      {
+        "id": 1,
+        "nome": "Banco de Dados",
+        "mes": "2026-02",
+        "publicacoes": 2500,
+        "autores": 1
+      },
+      {
+        "id": 1,
+        "nome": "Banco de Dados",
+        "mes": "2026-01",
+        "publicacoes": 2500,
+        "autores": 1
+      }
+    ],
+    "people": [
+      {
+        "id": 1,
+        "name": "Pessoa fictícia",
+        "publicacoes": 5000,
+        "primeira_publicacao": "2026-01-10 10:00:00",
+        "ultima_publicacao": "2026-02-10 10:00:00"
+      }
+    ]
+  },
+  "foreign_key_check": []
+}

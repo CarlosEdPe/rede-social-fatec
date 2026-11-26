@@ -1,0 +1,3 @@
+# Não são necessárias credenciais de e-mail.
+# Variáveis locais opcionais podem ser declaradas neste arquivo.
+DEV_MODE=true
