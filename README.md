@@ -1,18 +1,20 @@
-# Rede Social FATEC — Cloudflare
+# Rede Social FATEC
 
-Aplicação independente em JavaScript, sem PHP, Laravel, Composer ou servidor próprio.
+Projeto acadêmico de rede social para estudantes da FATEC. Reúne feed, comunidades, mensagens e portfólios em uma aplicação web, com moderação e relatórios de atividade.
 
-Endereço: https://rede-social-fatec.carlosed-pe.workers.dev/login
+[Acessar a aplicação](https://rede-social-fatec.carlosed-pe.workers.dev/login) · [Rodar localmente](#rodar-localmente) · [Documentação do banco](docs/DOCUMENTACAO_BANCO_DE_DADOS.md)
 
-Alunos: Carlos Eduardo Pereira, Carlos Rodrigo Simão e Emily Sophie De pietro.
+**Equipe:** Carlos Eduardo Pereira, Carlos Rodrigo Simão e Emily Sophie De pietro.
 
-Repositório: https://github.com/CarlosEdPe/rede-social-fatec
+## Arquitetura
 
-- Workers executa o servidor e gera as telas.
-- D1 armazena usuários, publicações, comunidades, mensagens, projetos e sessões.
-- R2 privado armazena fotos, capas e imagens.
+| Componente | Responsabilidade |
+| --- | --- |
+| JavaScript e Cloudflare Workers | Rotas da aplicação e páginas HTML |
+| Cloudflare D1 (SQLite) | Usuários, publicações, comunidades, mensagens, projetos e sessões |
+| Cloudflare R2 | Armazenamento privado de fotos, capas e imagens |
 
-O [SQL consolidado do banco](database/rede-social-fatec.sql) contém toda a estrutura SQLite/D1 e o catálogo inicial, sem dados de produção. Veja [instruções de importação e geração](database/README.md).
+O [SQL consolidado](database/rede-social-fatec.sql) contém o esquema e o catálogo inicial, sem dados de produção. Consulte as [instruções de importação](database/README.md).
 
 ## Acesso sem e-mail
 
@@ -28,7 +30,11 @@ Alterar o e-mail de login também exige a senha atual. Não é necessário confi
 
 ## Funcionalidades
 
-Login por e-mail ou RA, cadastro direto, recuperação por código, troca de senha, edição e exclusão de conta, fotos, perfil público ou privado, publicações, imagens, comentários, curtidas, compartilhamentos, denúncias, comunidades e subcomunidades com aprovação, mensagens com respostas e leitura, portfólio, tecnologias, dúvidas e feedbacks, avisos/notícias e moderação com auditoria.
+- **Contas e perfis:** cadastro, acesso por e-mail institucional ou RA, recuperação por código, edição e exclusão de conta, fotos e controle de visibilidade.
+- **Feed:** publicações com imagens, comentários, curtidas, compartilhamentos e denúncias.
+- **Comunidades e mensagens:** comunidades e subcomunidades com aprovação, conversas com respostas e indicação de leitura.
+- **Vida acadêmica:** portfólio, tecnologias, dúvidas, feedbacks, avisos e notícias.
+- **Moderação:** permissões de coordenação, auditoria e relatórios de atividade.
 
 O cadastro público sempre cria um aluno. Moderação e coordenação têm permissões verificadas no servidor. Formulários usam CSRF, cookies HttpOnly/SameSite, consultas parametrizadas, validação de imagens e limites de tentativas.
 
